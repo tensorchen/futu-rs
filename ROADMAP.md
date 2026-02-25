@@ -2,31 +2,37 @@
 
 ## Phase 1：协议基础 & 项目骨架
 
-**目标**：完成项目初始化，实现与 OpenD 的最基本通信能力。
+**目标**：完成项目初始化，实现与 OpenD 的最基本通信能力，并以查询持仓作为端到端验证。
 
-- [ ] 初始化 Cargo workspace，配置依赖（tokio、prost、bytes、sha1 等）
-- [ ] 引入富途官方 Protobuf 定义文件，编写 `build.rs` 完成 proto 编译
-- [ ] 实现协议头（44 字节）编解码（小端序、SHA1 校验）
-- [ ] 实现 TCP 连接管理，完成 `InitConnect`（协议 ID 1001）握手
-- [ ] 实现 `KeepAlive`（协议 ID 1004）心跳定时发送
-- [ ] 定义统一错误类型（`FutuError`）
-- [ ] 编写集成测试：连接 OpenD → InitConnect → KeepAlive 验证
+- [x] 初始化 Cargo workspace，配置依赖（tokio、prost、bytes、sha1 等）
+- [x] 引入富途官方 Protobuf 定义文件，编写 `build.rs` 完成 proto 编译
+- [x] 实现协议头（44 字节）编解码（小端序、SHA1 校验）
+- [x] 实现 TCP 连接管理，完成 `InitConnect`（协议 ID 1001）握手
+- [x] 实现 `KeepAlive`（协议 ID 1004）心跳定时发送
+- [x] 定义统一错误类型（`FutuError`）
+- [x] 获取交易账户列表（GetAccList）
+- [x] 解锁交易（UnlockTrade）
+- [x] 查询持仓（GetPositionList）—— 作为协议层端到端验证
+- [x] 编写集成测试：连接 OpenD → InitConnect → GetAccList → GetPositionList 全链路跑通
 
-**交付物**：能够与本地 OpenD 建立连接并保持心跳。
+**交付物**：能够与本地 OpenD 建立连接、保持心跳，并成功查询到持仓数据。
 
 ---
 
-## Phase 2：加密通信
+## Phase 2：交易接口
 
-**目标**：支持 OpenD 加密模式，保证通信安全。
+**目标**：在 Phase 1 基础上补全完整的交易操作能力。
 
-- [ ] 实现 RSA 1024 PKCS1 分段加解密（用于 InitConnect）
-- [ ] 实现 AES-ECB 加解密（用于后续通信），包含自定义 padding 逻辑
-- [ ] 根据 InitConnect 返回的 `connAESKey` 自动切换加密通道
-- [ ] 加密/非加密模式兼容，通过配置切换
-- [ ] 编写加解密单元测试与加密模式集成测试
+- [ ] 查询账户资金（GetFunds）
+- [ ] 下单（PlaceOrder）
+- [ ] 改单（ModifyOrder）
+- [ ] 撤单（ModifyOrder - 撤单类型）
+- [ ] 查询当日订单（GetOrderList）
+- [ ] 查询当日成交（GetDealList）
+- [ ] 查询历史订单/成交（GetHistoryOrderList / GetHistoryDealList）
+- [ ] 订单状态推送（UpdateOrder / UpdateDeal）
 
-**交付物**：支持在加密模式下与 OpenD 正常通信。
+**交付物**：支持模拟盘与真实盘的完整下单-改单-撤单-查询流程。
 
 ---
 
@@ -51,23 +57,17 @@
 
 ---
 
-## Phase 4：交易接口
+## Phase 4：加密通信
 
-**目标**：实现完整的交易操作能力。
+**目标**：支持 OpenD 加密模式，保证通信安全。
 
-- [ ] 获取交易账户列表（GetAccList）
-- [ ] 解锁交易（UnlockTrade）
-- [ ] 查询账户资金（GetFunds）
-- [ ] 查询持仓（GetPositionList）
-- [ ] 下单（PlaceOrder）
-- [ ] 改单（ModifyOrder）
-- [ ] 撤单（ModifyOrder - 撤单类型）
-- [ ] 查询当日订单（GetOrderList）
-- [ ] 查询当日成交（GetDealList）
-- [ ] 查询历史订单/成交（GetHistoryOrderList / GetHistoryDealList）
-- [ ] 订单状态推送（UpdateOrder / UpdateDeal）
+- [ ] 实现 RSA 1024 PKCS1 分段加解密（用于 InitConnect）
+- [ ] 实现 AES-ECB 加解密（用于后续通信），包含自定义 padding 逻辑
+- [ ] 根据 InitConnect 返回的 `connAESKey` 自动切换加密通道
+- [ ] 加密/非加密模式兼容，通过配置切换
+- [ ] 编写加解密单元测试与加密模式集成测试
 
-**交付物**：支持模拟盘与真实盘的完整下单-改单-撤单-查询流程。
+**交付物**：支持在加密模式下与 OpenD 正常通信。
 
 ---
 
