@@ -4,6 +4,12 @@ version = "0.1.0"
 edition = "2021"
 description = "Unofficial Rust SDK for Futu OpenD"
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/tensorchen/futu-rs"
+homepage = "https://github.com/tensorchen/futu-rs"
+keywords = ["futu", "opend", "trading", "stock", "sdk"]
+categories = ["api-bindings", "finance"]
+readme = "README.md"
+exclude = ["proto/"]
 
 [dependencies]
 tokio = { version = "1", features = ["full"] }
@@ -14,9 +20,6 @@ thiserror = "2"
 anyhow = "1"
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
-
-[build-dependencies]
-prost-build = "0.13"
 
 [[example]]
 name = "get_position"
